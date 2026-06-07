@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ChatPlus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <h2><i class="fas fa-comments"></i> ChatPlus</h2>
+            <div class="auth-tabs">
+                <button id="login-tab" class="active">Giriş Yap</button>
+                <button id="register-tab">Kayıt Ol</button>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                    <input type="text" id="login-username" placeholder="kullanici_adi" required>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Şifre</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Giriş Yap</button>
+                <div id="login-message" class="message-area"></div>
+            </form>
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <label><i class="fas fa-user-plus"></i> Kullanıcı Adı (benzersiz)</label>
+                    <input type="text" id="reg-username" placeholder="kullanici_adi" required>
+                    <div id="username-check" class="input-feedback"></div>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Şifre (en az 6 karakter)</label>
+                    <input type="password" id="reg-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-user-check"></i> Kayıt Ol</button>
+                <div id="register-message" class="message-area"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="chat-screen" class="screen">
+        <div class="users-panel" id="users-panel">
+            <div class="panel-header">
+                <h3><i class="fas fa-users"></i> Sohbetler</h3>
+                <div class="user-menu">
+                    <div class="profile-preview" id="profile-preview">
+                        <img id="nav-profile-img" class="nav-avatar" src="https://via.placeholder.com/40" alt="Avatar">
+                        <span id="nav-username"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <button id="edit-profile-btn"><i class="fas fa-edit"></i> Profili Düzenle</button>
+                        <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</button>
+                    </div>
+                </div>
+            </div>
+            <div class="users-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-users" placeholder="Kişi ara...">
+            </div>
+            <div id="users-list" class="users-list"></div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header">
+                <div id="chat-user-info">
+                    <img id="chat-user-avatar" class="chat-avatar" src="https://via.placeholder.com/45" alt="Avatar">
+                    <div>
+                        <h4 id="chat-username"></h4>
+                        <span id="chat-user-status" class="status-text"></span>
+                        <div id="typing-indicator" class="typing-indicator"></div>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button id="toggle-panel-btn" class="icon-btn"><i class="fas fa-bars"></i></button>
+                    <button id="theme-toggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+                </div>
+            </div>
+            <div id="messages-container" class="messages-container"></div>
+            <div class="message-input-area">
+                <button id="profile-photo-upload-btn" class="icon-btn"><i class="fas fa-camera"></i></button>
+                <input type="file" id="profile-pic-input" accept="image/*" style="display:none">
+                <input type="text" id="message-input" placeholder="Mesaj yaz..." autocomplete="off">
+                <button id="send-btn" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3><i class="fas fa-user-edit"></i> Profili Düzenle</h3>
+            <div class="profile-pic-upload">
+                <img id="modal-profile-img" src="https://via.placeholder.com/100" alt="Profil Fotoğrafı">
+                <button id="modal-upload-btn" class="btn-secondary"><i class="fas fa-upload"></i> Fotoğraf Seç</button>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-info-circle"></i> Durum Mesajı</label>
+                <input type="text" id="user-bio" placeholder="Kendinden bahset...">
+            </div>
+            <button id="save-profile-btn" class="btn-primary"><i class="fas fa-save"></i> Kaydet</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
